@@ -1,0 +1,267 @@
+@import '@fontsource-variable/familjen-grotesk';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Familjen Grotesk Variable', 'Segoe UI', sans-serif;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-mist: #e9edff;
+  --color-haze: #f5f7ff;
+  --color-cobalt: #1f3bff;
+  --color-deep: #1329c4;
+  --color-ink: #0b1440;
+  --color-mute: #4a5480;
+  --color-rule: #c0caf5;
+  --color-pink: #ff9db4;
+  --color-hot: #b8123f;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-rise: rise 0.45s var(--ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@layer base {
+  html {
+    background: #fff;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+  ::selection {
+    background: var(--color-pink);
+    color: var(--color-ink);
+  }
+  dialog::backdrop {
+    background: rgb(11 20 64 / 0.55);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.1rem, 3.6vw, 3.5rem);
+  }
+  .display {
+    font-size: clamp(3rem, 8.2vw, 8rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+  }
+  .headline {
+    font-size: clamp(2.2rem, 4.8vw, 4.4rem);
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.038em;
+  }
+  .title {
+    font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.018em;
+  }
+  /* A woven label: white, with a running stitch along its edge. */
+  .label {
+    background: #fff;
+    outline: 2px dashed var(--color-cobalt);
+    outline-offset: -11px;
+    box-shadow: 0 10px 30px rgb(11 20 64 / 0.28);
+  }
+  .stitch {
+    border-top: 2px dashed var(--color-cobalt);
+  }
+  .card {
+    background: var(--color-mist);
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 0.35rem;
+    padding: 0.4rem 1.6rem;
+    font-weight: 650;
+    white-space: nowrap;
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      transform 0.18s var(--ease-out);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--color-cobalt);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-ink);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-white:hover:not(:disabled) {
+    background: var(--color-pink);
+  }
+  .btn-line {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--color-cobalt);
+    color: var(--color-deep);
+  }
+  .btn-line:hover:not(:disabled) {
+    background: var(--color-mist);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.2rem 1.05rem;
+    font-size: 1rem;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .chip {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 0.35rem;
+    background: var(--color-mist);
+    padding: 0.2rem 1rem;
+    font-weight: 600;
+    transition: background-color 0.18s;
+  }
+  .bg-mist .chip:not(:has(:checked)) {
+    background: #fff;
+  }
+  .chip:hover {
+    background: var(--color-rule);
+  }
+  .chip:has(:checked),
+  .chip[aria-pressed='true'] {
+    background: var(--color-cobalt);
+    color: #fff;
+  }
+  .chip:has(:focus-visible) {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-decoration-color: var(--color-cobalt);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  .link:hover {
+    text-decoration-style: solid;
+  }
+  .input {
+    width: 100%;
+    min-height: 3.25rem;
+    border-radius: 0.35rem;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px #6d79ad;
+    color: var(--color-ink);
+    padding: 0.6rem 0.95rem;
+  }
+  .input[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 2.5px var(--color-hot);
+  }
+  .notice {
+    background: var(--color-pink);
+    padding: 0.85rem 1.15rem;
+  }
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* The edge that pinking shears leave. */
+  .pinked {
+    --z: 7px;
+    mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--z) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--z) 51% repeat-x;
+  }
+  .swatch {
+    background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px rgb(11 20 64 / 0.28);
+  }
+  /* A swatch on its hooks swings when it is touched. */
+  .hung {
+    transform-origin: 50% 0;
+    transition: transform 0.9s var(--ease-out);
+  }
+  @media (hover: hover) {
+    :hover > .hung {
+      animation: swing 1.5s ease-out;
+    }
+  }
+}
+
+@keyframes swing {
+  20% {
+    transform: perspective(900px) rotateX(9deg) skewX(2.6deg);
+  }
+  45% {
+    transform: perspective(900px) rotateX(-6deg) skewX(-1.8deg);
+  }
+  70% {
+    transform: perspective(900px) rotateX(3deg) skewX(0.8deg);
+  }
+}
+
+/* The fading snapshot must not swallow a quick click on the new page. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
